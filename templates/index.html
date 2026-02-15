@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartFlix</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='scratch_1.css') }}">
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <h2>SMART FLIX</h2>
+    <h3>Search Smarter..! Watch Better..!</h3>
+
+    <div class="email-box">
+      <input type="text" id="keyword" placeholder="Enter a keyword (e.g. love, horror)">
+      <button onclick="getMovies()">Search</button>
+    </div>
+
+    <ul id="results"></ul>
+  </div>
+</div>
+
+<section class="trending">
+  <h2>Trending Now</h2>
+  <div class="trending-row">
+
+    <div class="movie-card">
+      <span class="rank">1</span>
+      <img src="https://m.media-amazon.com/images/M/MV5BMTA3MDQ3ODAtNjcyMi00ODQ3LWEyZDMtMjliMzM0MGU3N2ZhXkEyXkFqcGc@._V1_QL75_UX246_.jpg">
+    </div>
+
+    <div class="movie-card">
+      <span class="rank">2</span>
+      <img src="https://m.media-amazon.com/images/M/MV5BOGRjMzM1ZmUtMjk0Yi00NzA0LTk3ZWYtZWM3MWY3M2EwMjBhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg">
+    </div>
+
+    <div class="movie-card">
+      <span class="rank">3</span>
+      <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ9unYyNd2eWszJIaM0D2c8G7hmyCCHho1d68O2p5x_C0HAfsrG">
+    </div>
+    <div class="movie-card">
+      <span class="rank">4</span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkFrPNIgW8WjAhaHo6MCwmA2mSqpvMcAZ5wQ&s" alt="The GirlFriend">
+    </div>
+
+    <div class="movie-card">
+      <span class="rank">5</span>
+      <img src="https://m.media-amazon.com/images/I/61OmlO9stnL._AC_UF894,1000_QL80_.jpg" alt="Animal">
+    </div>
+
+    <div class="movie-card">
+      <span class="rank">6</span>
+      <img src="https://stat4.bollywoodhungama.in/wp-content/uploads/2022/10/Kantara-1.jpg" alt="Kantara">
+    </div>
+
+    <div class="movie-card">
+      <span class="rank">7</span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Pas_0FWgh2eS6Oe_vDN80jHk7lWHbbrNcg&s" alt="HAQ">
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='scratch_2.js') }}"></script>
+</body>
+</html>

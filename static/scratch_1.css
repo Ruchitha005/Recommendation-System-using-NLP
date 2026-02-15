@@ -1,0 +1,208 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: black;
+}
+
+/* ================= HERO SECTION ================= */
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
+    url("https://i.pinimg.com/originals/09/03/45/09034507ed601f80092aa7f51d03a65d.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  position: relative;
+}
+
+/* CENTER CONTENT */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  max-width: 700px;
+  width: 90%;
+}
+
+.hero-content h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.hero-content h3 {
+  font-size: 22px;
+  margin-bottom: 30px;
+  font-weight: normal;
+}
+
+/* SEARCH BOX */
+.email-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.email-box input {
+  padding: 15px;
+  width: 300px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+}
+
+.email-box button {
+  padding: 15px 25px;
+  font-size: 18px;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= TRENDING SECTION ================= */
+
+.trending {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px;
+  color: white;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.80)),
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.trending h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* HORIZONTAL SCROLL */
+.trending-row {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  padding: 0 0 40px 40px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+ .trending-row {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding: 20px 40px;
+  scroll-behavior: smooth;
+}
+
+.trending-row::-webkit-scrollbar {
+  display:none;
+}
+
+
+/* MOVIE CARD */
+.movie-card {
+  position: relative;
+  min-width: 150px;
+  height: 250px;
+  flex-shrink: 0;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.movie-card:hover img {
+  transform: scale(1.08);
+}
+
+.movie-card img {
+  transition: transform 0.35s ease;
+}
+
+/* HOVER EFFECT (NO JUMP) */
+.movie-card:hover {
+  transform: scale(1.06);
+  z-index: 5;
+}
+
+/* RANK NUMBER */
+.rank {
+  position: absolute;
+  left: -28px;
+  bottom: -12px;
+  font-size: 80px;
+  font-weight: 900;
+  color: #ffffff;
+  -webkit-text-stroke: 3px black;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* RESULTS PAGE BACKGROUND ONLY */
+/* RESULTS PAGE BACKGROUND */
+.results-page .hero {
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url("https://i.pinimg.com/1200x/19/8b/2f/198b2f01e73b905772279616eccc7c65.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* .results-page .trending-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  overflow: hidden;
+  padding: 40px;
+  justify-items: center;
+}
+
+/* Prevent cards from stretching weirdly */
+/* .results-page .movie-card {
+  width: 150px;
+  height: 250px;
+} */ 
+
+/* RESULTS PAGE LAYOUT FIX */
+.results-page .trending-row {
+  display: flex;
+  justify-content: center;     /* centers cards */
+  gap: 30px;
+  flex-wrap: wrap;             /* prevents horizontal scroll */
+  overflow: visible;           /* disables swipe */
+  padding: 40px 0;
+}
+
+/* OPTIONAL: Slightly larger cards for cinematic look */
+.results-page .movie-card {
+  min-width: 180px;
+  height: 200px;
+}
+

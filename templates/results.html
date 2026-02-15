@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartFlix Results</title>
+    <link rel="stylesheet" href="/static/scratch_1.css">
+</head>
+
+<body class="results-page">
+
+<div class="hero">
+    <div class="hero-content">
+        <h2 id="title">Results</h2>
+        <div id="movie-grid" class="trending-row"></div>
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const keyword = params.get("keyword");
+const title = document.getElementById("title");
+const grid = document.getElementById("movie-grid");
+
+/* Page Title */
+title.innerText = keyword
+    ? `Showing Results For "${keyword}"`
+    : "No keyword provided";
+
+/* Poster Mapping (ADD MORE ANYTIME) */
+const posters = {
+    "Heartbreakers": "https://i.pinimg.com/1200x/75/0e/00/750e00f1f615601dbb7c73ae700752a2.jpg",
+    "I Know What You Did Last Summer": "https://i.pinimg.com/736x/42/16/fa/4216fa0af4a65a3ee38c6f48c1472b33.jpg",
+    "The People vs. Larry Flynt": "https://i.pinimg.com/736x/eb/d9/5d/ebd95dabc3df1ba8e98e7496e6c807c7.jpg",
+    "The Tuxedo": "https://i.pinimg.com/736x/83/b4/cc/83b4cc6c305c1f68c0a074b14205037a.jpg",
+    "If Only": "https://i.pinimg.com/564x/62/eb/3f/62eb3fb125d8e3a74c0a70d1105db8e2.jpg",
+
+    "The Witches of Eastwick": "https://i.pinimg.com/1200x/e6/44/43/e64443c562d355cdfa6614c5eedac965.jpg",
+    "30 Days of Night": "https://i.pinimg.com/736x/3f/2a/b0/3f2ab0e6a7588d5c230242674d411bf4.jpg",
+    "Eliza Graves": "https://i.pinimg.com/1200x/b6/d5/16/b6d516bd457e955551b24a9fe204639a.jpg",
+    "Red State": "https://i.pinimg.com/736x/0b/32/5b/0b325beca32af173c89181bfc6c3c9b5.jpg",
+    "Interview with the Vampire: The Vampire Chronicles": "https://i.pinimg.com/1200x/50/6e/21/506e210435122fae96e594f7fafc629a.jpg",
+
+    "Animal": "https://m.media-amazon.com/images/I/61OmlO9stnL._AC_UF894,1000_QL80_.jpg",
+    "Dhurandhar2026": "https://m.media-amazon.com/images/M/MV5BMTA3MDQ3ODAtNjcyMi00ODQ3LWEyZDMtMjliMzM0MGU3N2ZhXkEyXkFqcGc@._V1_QL75_UX246_.jpg",
+    "The Man with the Iron Fists": "https://i.pinimg.com/736x/76/f4/02/76f4026c350abc8d605d155a48422faa.jpg",
+    "All Is Lost": "https://i.pinimg.com/736x/26/88/94/2688944bb8e420e928f06e1d4c591202.jpg",
+    "Ong Bak 2": "https://i.pinimg.com/1200x/bc/17/9f/bc179f1a31bfc2c38996db92a1b4b32e.jpg",
+
+    "The Girlfriend": "https://chinmaynakhwa.wordpress.com/wp-content/uploads/2025/11/wp-17627764354835530783417967834353.jpg?w=640",
+    "Guntur karam": "https://i.pinimg.com/736x/a9/75/bb/a975bb27eda9445771b2e2dbb461b815.jpg",
+    "Everything Must Go": "https://i.pinimg.com/736x/ee/c7/d7/eec7d7c17114e4dfd88476b609db1861.jpg",
+    "Locke": "https://i.pinimg.com/736x/bc/ce/0a/bcce0a9a08735f5946e81c4efa7e57d7.jpg",
+    "Who's Afraid of Virginia Woolf?": "https://i.pinimg.com/1200x/ca/c8/a4/cac8a46df65754ae2097733c169d7d6a.jpg"
+
+};
+
+/* Fetch Results */
+if (keyword) {
+    fetch("/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keyword: keyword })
+    })
+    .then(res => res.json())
+    .then(data => {
+        grid.innerHTML = "";
+
+        if (!data.length) {
+            grid.innerHTML = "<p> No Results Found </p>";
+            return;
+        }
+
+        /* EXACTLY 5 CARDS */
+        data.slice(0, 5).forEach(movie => {
+            const card = document.createElement("div");
+            card.className = "movie-card";
+
+            const imagePath = posters[movie] || "images/default.jpg";
+
+            card.innerHTML = `
+                <img src="${imagePath}" alt="${movie}">
+                <p>${movie}</p>
+            `;
+
+            grid.appendChild(card);
+        });
+    })
+    .catch(err => {
+        grid.innerHTML = "<p>Server error. Try again.</p>";
+    });
+}
+</script>
+
+</body>
+</html>
